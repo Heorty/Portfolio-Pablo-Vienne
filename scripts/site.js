@@ -9,20 +9,40 @@
     const boutons = [...document.querySelectorAll('[data-aller]')];
     const cartes = [...piste.querySelectorAll('li:not(.cale)')];
     const pas = () => (cartes.length > 1 ? cartes[1].offsetLeft - cartes[0].offsetLeft : 1);
+    // La molette avance une cible, et la piste la rejoint en douceur à chaque image.
+    let cible = 0, position = 0, image = 0, avant = 0;
+    const fin = () => piste.scrollWidth - piste.clientWidth;
+    const arreter = () => { cancelAnimationFrame(image); image = 0; };
+    const avancer = (t) => {
+      const ecoule = avant ? Math.min(t - avant, 50) : 16;
+      avant = t;
+      position += (cible - position) * (1 - Math.exp(-ecoule / 90));
+      if (Math.abs(cible - position) < 0.5) position = cible;
+      piste.scrollLeft = position;
+      image = position === cible ? 0 : requestAnimationFrame(avancer);
+    };
+    const viser = (x) => {
+      if (!image) position = cible = piste.scrollLeft;
+      cible = Math.max(0, Math.min(fin(), x(cible)));
+      if (calme()) { arreter(); piste.scrollLeft = cible; return; }
+      if (!image) { avant = 0; image = requestAnimationFrame(avancer); }
+    };
     boutons.forEach((b, k) => b.addEventListener('click', () => {
-      piste.scrollTo({ left: k * pas(), behavior: mode() });
+      viser(() => k * pas());
       marquer(boutons, k);
     }));
     piste.addEventListener('scroll', () => {
       marquer(boutons, Math.max(0, Math.min(cartes.length - 1, Math.round(piste.scrollLeft / pas()))));
     }, { passive: true });
-    piste.addEventListener('wheel', (e) => {
-      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-      const fin = piste.scrollWidth - piste.clientWidth;
-      if ((e.deltaY < 0 && piste.scrollLeft <= 0) || (e.deltaY > 0 && piste.scrollLeft >= fin - 1)) return;
+    // Toute la page de l'accueil fait défiler les projets, pas seulement les cartes.
+    addEventListener('wheel', (e) => {
+      if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      if (document.documentElement.scrollHeight > innerHeight + 1) return; // la page doit d'abord pouvoir défiler
       e.preventDefault();
-      piste.scrollBy({ left: e.deltaY });
+      const unite = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? piste.clientWidth : 1;
+      viser((x) => x + e.deltaY * unite);
     }, { passive: false });
+    ['pointerdown', 'touchstart', 'keydown'].forEach((t) => piste.addEventListener(t, arreter, { passive: true }));
   }
 
   // Fiche projet : sommaire qui suit la lecture.
