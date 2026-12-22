@@ -1,0 +1,85 @@
+# Admin Sveltia CMS. Il écrit dans le dépôt privé qui garde les sources du site.
+backend:
+  name: github
+  repo: Heorty/portfolio-contenu   # à créer, privé
+  branch: main
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: projets
+    label: Projets
+    label_singular: Projet
+    folder: src/content/projets
+    create: true
+    slug: '{{slug}}'
+    summary: '{{titre}}'
+    sortable_fields: [ordre, titre]
+    fields:
+      - { name: titre, label: Titre, widget: string }
+      - { name: nomCourt, label: Nom court (repère de l'accueil), widget: string }
+      - { name: accroche, label: Phrase sous la carte, widget: string }
+      - { name: introduction, label: Introduction de la fiche, widget: text, required: false }
+      - { name: contexte, label: Contexte, widget: string }
+      - { name: annee, label: Année, widget: string, required: false }
+      - { name: ordre, label: Ordre d'affichage, widget: number, value_type: int, default: 10 }
+      - { name: brouillon, label: Brouillon (non affiché sur le site), widget: boolean, default: true, required: false }
+      - { name: photo, label: Photo de couverture, widget: image, required: false }
+      - { name: photoAlt, label: Description de la photo, widget: string, required: false }
+      - { name: modele3d, label: Modèle 3D (nom des images), widget: string, required: false }
+      - name: mesures
+        label: Chiffres clés
+        widget: list
+        required: false
+        fields:
+          - { name: nom, label: Nom, widget: string }
+          - { name: valeur, label: Valeur, widget: string }
+      - { name: body, label: Texte, widget: markdown }
+
+  - name: pages
+    label: Profil et CV
+    files:
+      - name: profil
+        label: Profil
+        file: src/data/profil.json
+        fields:
+          - { name: nom, label: Nom, widget: string }
+          - { name: presentation, label: Présentation, widget: text }
+          - { name: email, label: E-mail, widget: string }
+          - { name: linkedin, label: LinkedIn, widget: string }
+          - { name: github, label: GitHub, widget: string }
+      - name: cv
+        label: CV
+        file: src/data/cv.json
+        fields:
+          - name: pdf
+            label: CV en PDF (version sans adresse ni téléphone)
+            widget: file
+            required: false
+            accept: application/pdf
+          - { name: titre, label: Titre, widget: string }
+          - { name: photo, label: Portrait, widget: image }
+          - { name: ville, label: Ville, widget: string }
+          - { name: accroche, label: Accroche, widget: text }
+          - { name: competences, label: Compétences, widget: list }
+          - { name: langues, label: Langues, widget: list }
+          - { name: interets, label: Centres d'intérêt, widget: list }
+          - name: experiences
+            label: Expériences
+            widget: list
+            fields:
+              - { name: titre, label: Titre, widget: string }
+              - { name: quand, label: Entreprise et période, widget: string }
+              - { name: texte, label: Description, widget: text }
+          - name: formations
+            label: Formations
+            widget: list
+            fields:
+              - { name: nom, label: Nom, widget: string }
+              - { name: detail, label: Lieu et période, widget: string }
+          - name: projets
+            label: Projets cités
+            widget: list
+            fields:
+              - { name: titre, label: Titre, widget: string }
+              - { name: texte, label: Description, widget: text }
