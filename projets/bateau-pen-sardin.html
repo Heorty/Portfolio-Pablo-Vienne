@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Maquette Pen Sardin découpée au laser · Pablo Vienne</title><meta name="description" content="Un canot breton en kit de 45 pièces, généré par Python pour s'assembler sans colle sur deux plaques laser."><meta name="color-scheme" content="light dark"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&display=swap"><link rel="stylesheet" href="/Portfolio-Pablo-Vienne/_astro/Base.ChnipHh0.css"></head><body><div class="page"><div class="deux"><header class="colonne"><p class="nom"><a href="/Portfolio-Pablo-Vienne/index.html">Pablo Vienne</a></p><a class="lk retour" href="/Portfolio-Pablo-Vienne/index.html">Tous les projets</a><nav class="repere sommaire" aria-label="Sections de la page"><button type="button" data-section="0" aria-current="true"><span aria-hidden="true"></span>Contexte et contraintes</button><button type="button" data-section="1" aria-current="false"><span aria-hidden="true"></span>Architecture coque et choix techniques</button><button type="button" data-section="2" aria-current="false"><span aria-hidden="true"></span>Chaîne Python 2D/3D et vérification automatique</button><button type="button" data-section="3" aria-current="false"><span aria-hidden="true"></span>Documentation et préparation fabrication</button><button type="button" data-section="4" aria-current="false"><span aria-hidden="true"></span>Limites et prochaines étapes</button></nav></header><main><article class="fiche"><h1>Maquette Pen Sardin découpée au laser</h1><p>Conception paramétrique d&#39;une maquette jouet du canot breton Pen Sardin (200 mm) en contreplaqué 2,5 mm : chaîne Python 2D/3D unique, imbrication sur deux plaques Trotec 300×200 mm et notice illustrée générée automatiquement.</p><dl class="mesures"><div><dt>Longueur</dt><dd>200 mm (hors moteur)</dd></div><div><dt>Pièces</dt><dd>45 pièces + 3 chevilles de secours</dd></div><div><dt>Matière</dt><dd>CP 2,5 mm (kerf 0,20 mm)</dd></div><div><dt>Plaques laser</dt><dd>2 plaques 300×200 mm</dd></div><div><dt>Symétrie</dt><dd>&lt; 0,05 mm (vérifiée auto)</dd></div></dl><figure><div class="zoom"><img loading="lazy" src="/Portfolio-Pablo-Vienne/images/2026-12_bateau-pen-sardin_vue-ensemble.jpg" alt="Rendu 3D de la maquette complète du canot Pen Sardin posée sur son stand avec moteur hors-bord, casier à crabes et avirons"></div><figcaption>Assemblage complet en 8 sous-ensembles : coque à double bouchain en deux segments, moteur amovible, casier emboîté, paire d&#x27;avirons et socle à mi-bois.</figcaption></figure>
+<h2 data-sec id="contexte-et-contraintes">Contexte et contraintes</h2>
+<p>L’objectif est de concevoir une maquette en kit d’un canot breton ouvert de type « Pen Sardin » (inspiration Balouin, coque réelle de 3,85 m réduite à 200 mm hors moteur), utilisable comme jouet robuste pour enfant plutôt que comme modèle fragile d’étagère.</p>
+<ul>
+<li><strong>Sécurité et solidité :</strong> aucune micro-pièce inférieure à 12 mm (nourrice et mini-taquets écartés), angles exposés chanfreinés, moteur en trois couches verrouillées par chevilles et casier à crabes doté d’un trou <code>Ø 4 mm</code> pour ficelle.</li>
+<li><strong>Fabrication Trotec :</strong> contreplaqué <code>2,50 mm</code> (<em>kerf</em> calibré à <code>0,20 mm</code>, mortaises <code>2,30 mm</code>, chevilles <code>2,60 mm</code>), limité à deux plaques <code>300 × 200 mm</code> avec marges de sécurité.</li>
+<li><strong>Montage sans colle :</strong> verrouillage mécanique multipoints sur toute la structure pour tenir à sec (colle à bois optionnelle pour renforcer un usage enfant).</li>
+</ul>
+<h2 data-sec id="architecture-coque-et-choix-techniques">Architecture coque et choix techniques</h2>
+<p>Plutôt qu’un empilement horizontal de couches qui comblerait l’intérieur, la coque adopte un squelette creux (quille, tableau incliné à <code>10°</code>, cinq couples <code>C1</code> à <code>C5</code>) habillé en double bouchain sur deux segments distincts.</p>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Sous-ensemble</th>
+<th>Solution écartée</th>
+<th>Solution retenue</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bordé de proue</td>
+<td>Panneaux courbés forcés à la main</td>
+<td>Facettes 100 % planes (<code>C2</code> → étrave)</td>
+<td><code>0°</code> de flexion (erreur <code>&lt; 10⁻¹⁴ mm</code>), montage reproductible sans casse</td>
+</tr>
+<tr>
+<td>Bordé arrière</td>
+<td>Bordage latté collé</td>
+<td>Courbure douce (<code>TA</code> → <code>C2</code>, <code>R_min ≥ 301 mm</code>)</td>
+<td>Pliable à sec en CP <code>2,5 mm</code> sans étuvage</td>
+</tr>
+<tr>
+<td>Liaisons coque</td>
+<td>Collage bord à bord</td>
+<td><em>Box joints</em> longitudinaux et d’étrave alternés + chevilles</td>
+<td>Maintien mécanique bâbord/tribord sans colle</td>
+</tr>
+<tr>
+<td>Micro-attaches SVG</td>
+<td>Trait bleu <code>#0000FF</code> de prédécoupe</td>
+<td>Interruptions vides <code>0,95–1,25 mm</code> (<code>#FF0000</code>/<code>#000000</code> seuls)</td>
+<td>Simplifie la préparation Trotec et évite la coupe traversante des ponts</td>
+</tr>
+</tbody>
+</table></div>
+<figure><div class="zoom"><img loading="lazy" src="/Portfolio-Pablo-Vienne/images/2026-12_bateau-pen-sardin_proue-facettes.jpg" alt="Rendu étape par étape de la pose d’une facette plane à la proue"></div><figcaption>Étape 10 de la notice : emboîtement d&#x27;un bouchain avant 100 % plan sur les couples de proue par tenons-mortaises et créneaux d&#x27;étrave alternés.</figcaption></figure>
+<h2 data-sec id="chaîne-python-2d3d-et-vérification-automatique">Chaîne Python 2D/3D et vérification automatique</h2>
+<p>L’ensemble repose sur une source unique écrite en Python (<code>hull_geometry.py</code> et <code>kit_spec.py</code>) : les coordonnées paramétriques génèrent simultanément les pièces 3D (synchronisées via <code>kit_3d_spec.json</code> vers Fusion 360 et Blender), les deux planches de découpe Trotec (<code>build_svgs.py</code>) et la notice HTML/PDF (<code>build_notice.py</code>).</p>
+<p>Avant tout export, deux scripts contrôlent le kit :</p>
+<ul>
+<li><strong><code>verify_assembly.py</code> :</strong> jeu d’insertion du plancher et du banc arrière à <code>10°</code>, équerrage des couples, pince moteur inclinée (<code>5,10 mm</code> réels), assemblages à mi-bois du stand et absence d’auto-intersections sur les 45 pièces 3D.</li>
+<li><strong><code>verify_svg.py</code> :</strong> symétrie stricte bâbord/tribord (<code>&lt; 0,05 mm</code> sur 21 pièces symétriques), absence de balise <code>&lt;text&gt;</code>, palette limitée à <code>#FF0000</code> et <code>#000000</code>, marges bords et écarts inter-pièces (<code>3,77 mm</code> min sur la plaque 1, <code>4,03 mm</code> min sur la plaque 2).</li>
+</ul>
+<figure><div class="zoom"><img loading="lazy" src="/Portfolio-Pablo-Vienne/images/2026-12_bateau-pen-sardin_plaque-1.png" alt="Aperçu vectoriel de la plaque laser 1 de 300 par 200 mm"></div><figcaption>Plaque 1 (21 pièces, 57,2 % de matière, 42 micro-attaches) : plancher à quadrillage antidérapant gravé, quille, tableau arrière, flancs et couples principaux.</figcaption></figure>
+<figure><div class="zoom"><img loading="lazy" src="/Portfolio-Pablo-Vienne/images/2026-12_bateau-pen-sardin_plaque-2.png" alt="Aperçu vectoriel de la plaque laser 2 de 300 par 200 mm"></div><figcaption>Plaque 2 (27 pièces, 34,5 % de matière, 40 micro-attaches) : proue plane, couples avant, plaque gravée « Pen Sardin », chevilles avec 3 unités de secours et chute libre ~300×25 mm.</figcaption></figure>
+<h2 data-sec id="documentation-et-préparation-fabrication">Documentation et préparation fabrication</h2>
+<p>Pour rendre le montage autonome avec un enfant, le script <code>build_notice.py</code> compile une notice A4 de 10 pages et 16 étapes inspirée des manuels LEGO. Chaque étape associe les silhouettes vectorielles 2D issues des SVG réels, le numéro de plaque, les quantités utiles et de secours, et des icônes visuelles (aide adulte, peinture, point de colle).</p>
+<p>Une déclinaison noir et blanc (<code>notice_montage_nb.pdf</code>, ainsi qu’une mise en page 2 étapes par A4) accompagne la version couleur.</p>
+<figure><div class="zoom"><img loading="lazy" src="/Portfolio-Pablo-Vienne/images/2026-12_bateau-pen-sardin_notice-etapes.jpg" alt="Extrait de la notice de montage style LEGO montrant le moteur hors-bord et le casier à crabes"></div><figcaption>Page 8 de notice_montage.pdf (étapes 13 et 14) : silhouettes 2D à code plaque, cheville de secours dédiée au moteur et gros plan du casier emboîté.</figcaption></figure>
+<h2 data-sec id="limites-et-prochaines-étapes">Limites et prochaines étapes</h2>
+<ul>
+<li><strong>Découpe et montage à blanc :</strong> les deux fichiers SVG Trotec et la notice PDF sont validés numériquement, mais la découpe réelle sur contreplaqué <code>2,50 mm</code> reste à effectuer (précédée d’un coupon test <em>kerf</em> si le lot de bois change).</li>
+<li><strong>Consolidation des métriques :</strong> un léger écart documentaire subsiste sur la plaque 2 entre le titre de l’aperçu généré (<code>34,5 %</code>, chute <code>300 × 25 mm</code>) et <code>SUIVI_PROJET.md</code> (<code>34,8 %</code>, chute <code>300 × 21,4 mm</code>).</li>
+<li><strong>Validation jouet et photos :</strong> contrôler la tenue mécanique après dégrappage et montage sans colle, arbitrer les points de colle utiles pour un enfant, puis ajouter les photos réelles du bateau assemblé.</li>
+</ul>
+<!-- VISUEL À AJOUTER : photo réelle de la maquette découpée au laser et assemblée sur son stand -->
+</article></main></div><footer class="pied" id="contact"><div><a class="lk contact" href="mailto:pablo.vienne@gmail.com" aria-label="pablo.vienne@gmail.com"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 3h13v10h-13z M2 3.5L8 8.5l6-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="lbl">pablo.vienne@gmail.com</span></a><a class="lk contact" href="https://www.linkedin.com/in/pablo-vienne-904832290" aria-label="LinkedIn"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M2 1h12a1 1 0 011 1v12a1 1 0 01-1 1H2a1 1 0 01-1-1V2a1 1 0 011-1zM3.5 6.2v6.3h2V6.2zM4.5 3.3a1.15 1.15 0 100 2.3 1.15 1.15 0 000-2.3zM6.9 6.2v6.3h2V9.2c0-.9.4-1.4 1.1-1.4s1 .5 1 1.4v3.3h2V8.7c0-1.8-1-2.7-2.3-2.7-.9 0-1.5.5-1.8 1v-.8z"/></svg><span class="lbl">LinkedIn</span></a><a class="lk contact" href="https://github.com/Heorty" aria-label="GitHub"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="lbl">GitHub</span></a><span class="pousse"><a class="cv grand" href="/Portfolio-Pablo-Vienne/cv.html"><span class="roll"><b data-t="Voir mon CV">Voir mon CV</b></span></a></span></div></footer></div><script src="/Portfolio-Pablo-Vienne/scripts/site.js"></script></body></html>

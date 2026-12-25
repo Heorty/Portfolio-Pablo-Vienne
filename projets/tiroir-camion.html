@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tiroir de coffre amovible · Pablo Vienne</title><meta name="description" content="Un tiroir coulissant de 119 L fixé par le haut sur rails Stellantis K0, sans modifier le véhicule."><meta name="color-scheme" content="light dark"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&display=swap"><link rel="stylesheet" href="/Portfolio-Pablo-Vienne/_astro/Base.ChnipHh0.css"></head><body><div class="page"><div class="deux"><header class="colonne"><p class="nom"><a href="/Portfolio-Pablo-Vienne/index.html">Pablo Vienne</a></p><a class="lk retour" href="/Portfolio-Pablo-Vienne/index.html">Tous les projets</a><nav class="repere sommaire" aria-label="Sections de la page"><button type="button" data-section="0" aria-current="true"><span aria-hidden="true"></span>Contexte et contraintes</button><button type="button" data-section="1" aria-current="false"><span aria-hidden="true"></span>Conception et arbitrages</button><button type="button" data-section="2" aria-current="false"><span aria-hidden="true"></span>Modélisation, calculs RDM et intégration</button><button type="button" data-section="3" aria-current="false"><span aria-hidden="true"></span>Limites et prochaines étapes</button></nav></header><main><article class="fiche"><h1>Tiroir de coffre amovible</h1><p>Conception d&#39;un tiroir de coffre amovible pour Opel Crosscamp Zafira : châssis acier ancré par huit écrous quart de tour insérés par le haut, caisson en contreplaqué bouleau 15 mm et glissières de 900 mm.</p><dl class="mesures"><div><dt>Charge utile</dt><dd>80 kg (vérifié 8 g)</dd></div><div><dt>Course</dt><dd>900 mm (glissières 180 kg)</dd></div><div><dt>Volume utile</dt><dd>118,8 L</dd></div><div><dt>Masse totale</dt><dd>43,8 kg (tiroir 24,3 kg)</dd></div><div><dt>Budget estimé</dt><dd>412–563 €</dd></div></dl><figure><div class="zoom"><img loading="lazy" src="/Portfolio-Pablo-Vienne/images/2026-12_tiroir-camion_vue-ouverte.jpg" alt="Vue isométrique CAO du tiroir en contreplaqué bouleau ouvert sur son châssis fixe en acier"></div><figcaption>Dernière révision CAO : caisson assemblé par tenons-mortaises, tablette portefeuille à câbles inox et châssis complet prêt à poser sur les rails.</figcaption></figure>
+<h2 data-sec id="contexte-et-contraintes">Contexte et contraintes</h2>
+<p>Ce projet répond à un besoin concret sur un Opel Crosscamp Zafira (plateforme Stellantis K0) : accéder à tout le fond du coffre sans percer la caisse ni déclipser les embouts plastique des quatre rails aluminium d’origine.</p>
+<ul>
+<li><strong>Charge et sécurité :</strong> tenir plus de 50 kg visés, vérifiés à 80 kg utiles plus 25 kg d’appui accidentel en bout d’extension (900 mm) et freinage d’urgence à 8 g.</li>
+<li><strong>Encombrement :</strong> préserver une garde de 25 mm sous la table pliante rangée à <code>Z = 240 mm</code> et dégager le bossage de la grille latérale droite.</li>
+<li><strong>Démontage et budget :</strong> dépose par une personne seule via huit trappes au sol (<code>Z = 30 mm</code>) en séparant le tiroir bois (24,3 kg) du châssis nu, pour un budget maîtrisé entre 412 et 563 €.</li>
+</ul>
+<h2 data-sec id="conception-et-arbitrages">Conception et arbitrages</h2>
+<p>Chaque sous-ensemble arbitre entre simplicité de fabrication, rigidité sous charge et coût matière. L’ensemble repose sur un châssis fixe bas en acier S235 relié aux quatre rails (<code>R1</code> à <code>R4</code>) et un tiroir en « T » dont les deux poches latérales redescendent autour des tunnels de glissières.</p>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Sous-ensemble</th>
+<th>Solution écartée</th>
+<th>Solution retenue</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ancrage rails K0</td>
+<td>Écrous glissés par l’extrémité du rail</td>
+<td>8 écrous losanges quart de tour S355J2 par le haut + guides PETG + vis M8 cl. 10.9 Nord-Lock NL8 à 18 N·m</td>
+<td>Zéro dépose d’embout, blocage à 90° et <code>SF ≥ 2,0</code> en flexion et visserie</td>
+</tr>
+<tr>
+<td>Structure bois</td>
+<td>CP Bouleau 12 mm ou 18 mm</td>
+<td>CP Bouleau 15 mm sur 1 seul panneau <code>2 500×1 250 mm</code> + abattant portefeuille 12 mm sur câbles inox</td>
+<td>Compromis flèche/masse (le 12 mm fléchit de 3,85 mm à 2,5 g ; le 18 mm ajoute 38 €)</td>
+</tr>
+<tr>
+<td>Châssis fixe</td>
+<td>Tout découpe laser et pliage sous-traités</td>
+<td>Profilés standard <code>80×40×3</code> + fer plat <code>60×4</code> percés atelier (écrous seuls au laser)</td>
+<td>Environ 70 à 95 € économisés à rigidité équivalente</td>
+</tr>
+<tr>
+<td>Assemblage</td>
+<td>24 pièces bois collées</td>
+<td>Consolidé à 19 pièces, 16 tenons-mortaises traversants + vis M5 sans colle</td>
+<td>Démontable et découpable sur plateau Trotec Speedy 400x (<code>1 000×600 mm</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<figure><div class="zoom"><img loading="lazy" src="/Portfolio-Pablo-Vienne/images/2026-12_tiroir-camion_chassis-rails-k0.jpg" alt="Vue écorchée du châssis fixe acier posé sur les quatre rails Stellantis K0"></div><figcaption>Châssis fixe (2 cornières 80×40×3 mm et 3 traverses 60×4 mm) ancré par huit points sur les rails R1 à R4.</figcaption></figure>
+<figure><div class="zoom"><img loading="lazy" src="/Portfolio-Pablo-Vienne/images/2026-12_tiroir-camion_detail-tunnels.jpg" alt="Détail des encoches de passage et des manettes jaunes Lock-in et Lock-out"></div><figcaption>Encoches ménagées au droit des tunnels pour actionner les manettes jaunes Lock-in/Lock-out des glissières VADANIA 900 mm.</figcaption></figure>
+<h2 data-sec id="modélisation-calculs-rdm-et-intégration">Modélisation, calculs RDM et intégration</h2>
+<p>Les calculs ont été automatisés avec le script Python <code>calculs_rdm_tiroir.py</code>. Sous 80 kg statiques, le fond central en CP 15 mm fléchit de <strong>0,765 mm</strong> (<code>L/608</code>). L’ancrage réparti sur les quatre rails divise le soulèvement en roulis par <strong>29,6×</strong> à gauche et <strong>11,4×</strong> à droite, tandis que le freinage à 8 g est repris par friction pure (<code>SF_glissement = 2,31</code> à <code>μ = 0,15</code>) grâce au serrage contrôlé à 18 N·m et aux trous oblongs orientés selon <code>X</code>.</p>
+<p>Côté intégration, l’assemblage exporté depuis Fusion 360 a été recalé sur un scan 3D photogrammétrique du coffre dans Blender 5.3 afin de vérifier la cinématique d’ouverture (tiroir à 900 mm, abattant portefeuille déplié, jeu de hayon). Le dossier de fabrication regroupe un plan de construction de 16 pages, le gabarit imprimable <code>gabarit_rail_K0.scad</code> et six plaques SVG prêtes pour la Trotec.</p>
+<figure><div class="zoom"><img loading="lazy" src="/Portfolio-Pablo-Vienne/images/2026-12_tiroir-camion_integration-scan.jpg" alt="Intégration du tiroir ouvert recalé sur le scan 3D du coffre Crosscamp"></div><figcaption>Vérification en contexte dans Blender 5.3 : tiroir sorti de 900 mm recalé sur le scan 3D photogrammétrique du coffre.</figcaption></figure>
+<h2 data-sec id="limites-et-prochaines-étapes">Limites et prochaines étapes</h2>
+<ul>
+<li><strong>Contrôle des rails K0 avant découpe laser :</strong> valider la largeur réelle de la fente et de la cavité interne au pied à coulisse avec le gabarit 3D avant de commander les huit écrous losanges. Un écart subsiste aussi dans le dossier entre <code>04_bom.md</code> (écrou <code>14 mm</code>) et <code>02_rdm_cout.md</code> / <code>specs_fixation.md</code> (<code>12 mm</code>).</li>
+<li><strong>Essai de coupe laser :</strong> réaliser un coupon test de jeu (kerf) sur la Trotec Speedy 400x en CP 15 mm ; si la passe est trop lente ou carbonisée, basculer sur du CP 9–10 mm via le paramètre unique prévu dans Fusion 360.</li>
+<li><strong>Approvisionnement et essais :</strong> commander les glissières VADANIA <code>#D76</code> / <code>#XD76</code> et la visserie DIN 7984 / Nord-Lock, usiner les profilés acier, assembler le caisson et mener un essai en charge.</li>
+</ul>
+<!-- VISUEL À AJOUTER : photo du tiroir fabriqué et installé dans le coffre -->
+</article></main></div><footer class="pied" id="contact"><div><a class="lk contact" href="mailto:pablo.vienne@gmail.com" aria-label="pablo.vienne@gmail.com"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 3h13v10h-13z M2 3.5L8 8.5l6-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="lbl">pablo.vienne@gmail.com</span></a><a class="lk contact" href="https://www.linkedin.com/in/pablo-vienne-904832290" aria-label="LinkedIn"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M2 1h12a1 1 0 011 1v12a1 1 0 01-1 1H2a1 1 0 01-1-1V2a1 1 0 011-1zM3.5 6.2v6.3h2V6.2zM4.5 3.3a1.15 1.15 0 100 2.3 1.15 1.15 0 000-2.3zM6.9 6.2v6.3h2V9.2c0-.9.4-1.4 1.1-1.4s1 .5 1 1.4v3.3h2V8.7c0-1.8-1-2.7-2.3-2.7-.9 0-1.5.5-1.8 1v-.8z"/></svg><span class="lbl">LinkedIn</span></a><a class="lk contact" href="https://github.com/Heorty" aria-label="GitHub"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="lbl">GitHub</span></a><span class="pousse"><a class="cv grand" href="/Portfolio-Pablo-Vienne/cv.html"><span class="roll"><b data-t="Voir mon CV">Voir mon CV</b></span></a></span></div></footer></div><script src="/Portfolio-Pablo-Vienne/scripts/site.js"></script></body></html>
