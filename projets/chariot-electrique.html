@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chariot électrique de manutention · Pablo Vienne</title><meta name="description" content="Déplacer 500 kg sur le campus de Cluny avec 2 015 € de budget."><meta name="color-scheme" content="light dark"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&display=swap"><link rel="stylesheet" href="/Portfolio-Pablo-Vienne/_astro/Base.ChnipHh0.css"></head><body><div class="page"><div class="deux"><header class="colonne"><p class="nom"><a href="/Portfolio-Pablo-Vienne/index.html">Pablo Vienne</a></p><a class="lk retour" href="/Portfolio-Pablo-Vienne/index.html">Tous les projets</a><nav class="repere sommaire" aria-label="Sections de la page"><button type="button" data-section="0" aria-current="true"><span aria-hidden="true"></span>Contexte et mon rôle</button><button type="button" data-section="1" aria-current="false"><span aria-hidden="true"></span>Étude technique et arbitrages</button><button type="button" data-section="2" aria-current="false"><span aria-hidden="true"></span>Dimensionnement RDM et passage au stock</button><button type="button" data-section="3" aria-current="false"><span aria-hidden="true"></span>Limites et prochaines étapes</button></nav></header><main><article class="fiche"><h1>Chariot électrique de manutention</h1><p>Conception en équipe d&#39;un chariot électrique réparable pour la vie associative du campus Arts et Métiers de Cluny : motorisation, direction par timon et châssis mécano-soudé dimensionné sur acier de récupération.</p><dl class="mesures"><div><dt>Charge utile</dt><dd>500 kg</dd></div><div><dt>Budget FSDIE</dt><dd>2 015 €</dd></div><div><dt>Plateau</dt><dd>1 000 × 2 000 mm</dd></div><div><dt>Châssis acier</dt><dd>56 kg (stock)</dd></div><div><dt>Équipe</dt><dd>7 étudiants</dd></div></dl><figure><div class="zoom"><img loading="lazy" src="/Portfolio-Pablo-Vienne/images/2026-12_chariot-electrique_cao-ensemble.jpg" alt="Vue isométrique CAO du chariot électrique à plateau bois et quatre roues de 455 mm"></div><figcaption>Conception Fusion 360 du chariot : plateau bois 1 000 × 2 000 mm, châssis mécano-soudé et roues Ø 455 mm.</figcaption></figure>
+<h2 data-sec id="contexte-et-mon-rôle">Contexte et mon rôle</h2>
+<p>La vie associative du campus Arts et Métiers de Cluny (≈ 400 étudiants, 8 ha, 24 locaux, Grand Gala ≈ 5 000 invités) déplace du matériel lourd sur 370 à 475 m avec un chariot manuel fatigant et instable. Le projet vise à concevoir un chariot motorisé, réparable et adapté au site.</p>
+<ul>
+<li><strong>Cahier des charges :</strong> 500 kg de charge utile, dalles irrégulières, trottoirs de 15 cm, rampe à 13° (≈ 23 %), stockage extérieur et budget plafonné à 2 015 € (FSDIE obtenu, contre 4 000 à 8 000 € HT dans le commerce).</li>
+<li><strong>Mon rôle :</strong> co-initiateur et pilote du projet dans une équipe de 7 étudiants, interlocuteur technique auprès du partenaire OZO Electric, co-responsable du bloc motorisation, batterie et électronique, et réalisation de la CAO Fusion 360 et de l’étude RDM S1L du châssis.</li>
+<li><strong>Avancement :</strong> conception CAO et dimensionnement préliminaire finalisés en décembre 2026 (0 € dépensé à date) ; fabrication et essais visés début 2027.</li>
+</ul>
+<h2 data-sec id="étude-technique-et-arbitrages">Étude technique et arbitrages</h2>
+<p>Le système est découpé en trois blocs : motorisation/électronique, direction/liaison sol et structure. Chaque arbitrage privilégie la simplicité mécanique, la sécurité et l’usage de pièces standard.</p>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Sous-ensemble</th>
+<th>Solution écartée</th>
+<th>Solution retenue</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direction</td>
+<td>Direction motorisée (hydraulique / électrique)</td>
+<td>Pivot central (37,3 pts vs 36,45 Ackermann) + <strong>timon manuel</strong> amorti</td>
+<td>Abandonnée en novembre : moins complexe, plus sûre, manœuvrable batterie vide</td>
+</tr>
+<tr>
+<td>Motorisation</td>
+<td>Moteur central 6 kW + réduction mécanique</td>
+<td>2 moteurs-roues brushless 48 V Ø 455 mm (6 modèles OZO comparés, 1 000–3 000 W)</td>
+<td>Intégration directe sans transmission ; puissance et batterie en attente de retour d’OZO</td>
+</tr>
+<tr>
+<td>Châssis (S1L)</td>
+<td>Profilés achetés (<code>100×50×3</code> / <code>80×40×3</code>)</td>
+<td>Cadre S235JRH tout stock (<code>2 × 60×60×3</code>, <code>60×60×2</code>, <code>50×30×2</code>, <code>40×40×3</code>)</td>
+<td>8 barres de récupération (0 € d’achat de tubes) et meilleure marge en fatigue</td>
+</tr>
+<tr>
+<td>Plateau</td>
+<td>Tôle diaphragme avant soudée</td>
+<td>13 lattes bois transversales démontables sur 3 appuis</td>
+<td>Remplacement unitaire facile, drainage extérieur, cadre soudé suffisant seul</td>
+</tr>
+</tbody>
+</table></div>
+<figure><div class="zoom"><img loading="lazy" src="/Portfolio-Pablo-Vienne/images/2026-12_chariot-electrique_essieu-moteur-cao.jpg" alt="Vue de face CAO montrant le pivot central, l’essieu moteur avant et l’essieu arrière"></div><figcaption>Sous-ensemble train avant et liaison sol : pivot central, deux moteurs-roues mono-axe Ø 455 mm et essieu arrière Ø 40 mm (voie 900 mm).</figcaption></figure>
+<h2 data-sec id="dimensionnement-rdm-et-passage-au-stock">Dimensionnement RDM et passage au stock</h2>
+<p>Un premier modèle filaire (v7) a été écarté : acier à ressorts irréaliste et 3 appuis seulement. Cinq itérations (T1/T3, mono-profilé A à 67,5 kg, B à 54,6 kg, B2 puis S1L) ont été calculées sur portique 3D (190 barres, 6 cas sous charge doublée à 1 000 kg) et recoupées entre deux solveurs Python à moins de 1 % d’écart.</p>
+<ul>
+<li><strong>Optimisation sur stock (S1L) :</strong> un seul <code>60×60×3</code> central échoue en fatigue (38 MPa pour 30 admissibles). Doubler la ligne en <code>2 × 60×60×3</code> soudés par cordons discontinus abaisse la fatigue à <strong>22,6 MPa</strong> et la contrainte max à <strong>82 MPa</strong> (35 % de Re = 235 MPa), avec <strong>1,07 mm</strong> de flèche sous 500 kg (limite 4,5 mm).</li>
+<li><strong>Encombrement et braquage :</strong> l’assemblage initial ne laissait que 2,5 mm entre pneus Ø 455 mm et cadre. La géométrie S1L ramène le plateau au plus bas à <strong>≈ 567 mm</strong> du sol avec <strong>25 mm de jeu</strong> vérifiés sans interférence sur ±90°.</li>
+<li><strong>Défauts corrigés par le calcul :</strong> le recoupement indépendant a éliminé 45 kg de masse fictive parasite dans les éléments rigides et révélé le décollement d’une roue avant sur dalle de 40 mm (CC6, Δσ ramené de 56 à <strong>37 MPa</strong> dans les rives).</li>
+</ul>
+<figure><div class="zoom"><img loading="lazy" src="/Portfolio-Pablo-Vienne/images/2026-12_chariot-electrique_rdm-modele-s1l.png" alt="Modèle filaire 3D S1L et taux d’utilisation en contrainte sous charge doublée"></div><figcaption>Modèle RDM 3D de la solution S1L : taux d&#x27;utilisation maximal de 35 % de Re (82 MPa) sur l&#x27;essieu arrière sous 1 000 kg.</figcaption></figure>
+<figure><div class="zoom"><img loading="lazy" src="/Portfolio-Pablo-Vienne/images/2026-12_chariot-electrique_rdm-deformees-s1l.png" alt="Déformées amplifiées du châssis S1L sous quatre cas de charge dont une dalle de 40 mm"></div><figcaption>Déformées S1L (CC3 à CC6) : flexion concentrée, freinage et virage à 0,3 g, et décollement d&#x27;une roue avant sur dalle de 40 mm.</figcaption></figure>
+<h2 data-sec id="limites-et-prochaines-étapes">Limites et prochaines étapes</h2>
+<ul>
+<li><strong>Motorisation et batterie à clôturer :</strong> le prédimensionnement monte à ≈ 4 580 W à 10 km/h sur rampe raide, tandis qu’OZO avait préconisé moins de puissance à vitesse de marche (réponse finale d’OZO encore attendue) ; une première ACV privilégie aussi une batterie LFP (impact fabrication divisé par 2,5 vs NMC).</li>
+<li><strong>Vérifications avant découpe :</strong> mesurer l’épaisseur réelle des tubes <code>60×60</code> du stock, ouvrir les modèles <code>.por</code> dans RDM7, valider l’hypothèse de fatigue (±0,3 g sur joints de dalles) et contrôler la stabilité anti-renversement.</li>
+<li><strong>Atelier et essais :</strong> commander la motorisation et les pièces hors tubes (platine pivot 12 mm, essieu Ø 40 mm), débiter les 8 barres du stock (<code>BOM</code>), souder le châssis puis tester sur la rampe réelle du campus.</li>
+</ul>
+<!-- VISUEL À AJOUTER : photo du prototype assemblé en situation sur le campus après fabrication -->
+</article></main></div><footer class="pied" id="contact"><div><a class="lk contact" href="mailto:pablo.vienne@gmail.com" aria-label="pablo.vienne@gmail.com"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 3h13v10h-13z M2 3.5L8 8.5l6-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="lbl">pablo.vienne@gmail.com</span></a><a class="lk contact" href="https://www.linkedin.com/in/pablo-vienne-904832290" aria-label="LinkedIn"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M2 1h12a1 1 0 011 1v12a1 1 0 01-1 1H2a1 1 0 01-1-1V2a1 1 0 011-1zM3.5 6.2v6.3h2V6.2zM4.5 3.3a1.15 1.15 0 100 2.3 1.15 1.15 0 000-2.3zM6.9 6.2v6.3h2V9.2c0-.9.4-1.4 1.1-1.4s1 .5 1 1.4v3.3h2V8.7c0-1.8-1-2.7-2.3-2.7-.9 0-1.5.5-1.8 1v-.8z"/></svg><span class="lbl">LinkedIn</span></a><a class="lk contact" href="https://github.com/Heorty" aria-label="GitHub"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="lbl">GitHub</span></a><span class="pousse"><a class="cv grand" href="/Portfolio-Pablo-Vienne/cv.html"><span class="roll"><b data-t="Voir mon CV">Voir mon CV</b></span></a></span></div></footer></div><script src="/Portfolio-Pablo-Vienne/scripts/site.js"></script></body></html>
