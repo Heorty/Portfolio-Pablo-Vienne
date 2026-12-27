@@ -73,6 +73,7 @@ collections:
             fields:
               - { name: afficher, label: Afficher sur le CV, widget: boolean, default: true, required: false }
               - { name: titre, label: Titre, widget: string }
+              - { name: titrePdf, label: Titre dans le PDF, widget: string, required: false }
               - { name: quand, label: Entreprise et période, widget: string }
               - { name: texte, label: Description, widget: text }
               - { name: quandPdf, label: Entreprise et période dans le PDF, widget: string, required: false }
