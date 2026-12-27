@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Agrandissement du musée Ahclam · Pablo Vienne</title><meta name="description" content="Scanner, modéliser et faire visiter une salle qui n'existe pas encore."><meta name="color-scheme" content="light dark"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&display=swap"><link rel="stylesheet" href="/Portfolio-Pablo-Vienne/_astro/Base.BS99944v.css"></head><body><div class="page"><div class="deux"><header class="colonne"><p class="nom"><a href="/Portfolio-Pablo-Vienne/index.html">Pablo Vienne</a></p><a class="lk retour" href="/Portfolio-Pablo-Vienne/index.html">Tous les projets</a><nav class="repere sommaire" aria-label="Sections de la page"><button type="button" data-section="0" aria-current="true"><span aria-hidden="true"></span>Modèle 3D</button><button type="button" data-section="1" aria-current="false"><span aria-hidden="true"></span>Le visualisateur</button><button type="button" data-section="2" aria-current="false"><span aria-hidden="true"></span>La démarche</button><button type="button" data-section="3" aria-current="false"><span aria-hidden="true"></span>Scanner la salle</button><button type="button" data-section="4" aria-current="false"><span aria-hidden="true"></span>Modéliser en 3D</button><button type="button" data-section="5" aria-current="false"><span aria-hidden="true"></span>Le parcours</button><button type="button" data-section="6" aria-current="false"><span aria-hidden="true"></span>Les sources</button><button type="button" data-section="7" aria-current="false"><span aria-hidden="true"></span>Le modèle complet</button><button type="button" data-section="8" aria-current="false"><span aria-hidden="true"></span>La suite</button></nav></header><main><article class="fiche"><h1>Agrandissement du musée Ahclam</h1><p>Comment montrer une salle avant qu&#39;elle soit aménagée ? Ma démarche, pour un projet d&#39;extension du musée Ahclam à Cluny : scanner, modéliser, placer un parcours, puis le faire visiter dans un navigateur.</p><section data-sec class="modele salle3d" data-salle="https://heorty.github.io/visualisateur-ahclam/salle_d3_v17.glb" data-draco="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/" aria-label="La salle en 3D"><div class="vue3d"><img src="/Portfolio-Pablo-Vienne/viewer/salle-d3-affiche.webp" alt="La salle aménagée, vue en perspective isométrique"><button type="button" class="charger">Tourner la salle en 3D</button></div><div class="outils"><span>Glissez pour tourner la salle.</span><a class="visiter" href="https://heorty.github.io/visualisateur-ahclam/">Entrer dans la salle</a></div></section><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script><script type="module" src="/Portfolio-Pablo-Vienne/scripts/salle3d.js"></script><dl class="mesures"><div><dt>Salle</dt><dd>20,28 × 13,15 m</dd></div><div><dt>Scan</dt><dd>Photo, Scaniverse</dd></div><div><dt>Modélisation</dt><dd>Blender, Python</dd></div><div><dt>Modèle en ligne</dt><dd>≈ 170 000 triangles, 3 Mo</dd></div></dl><h2 data-sec id="le-visualisateur">Le visualisateur</h2>
+<p>C’est le cœur de ma démarche : au lieu d’envoyer des plans ou des images, j’envoie un lien. Chacun entre dans la salle depuis son navigateur, sans rien installer, et peut réagir sur ce qu’il voit. Je l’ai repris du visualisateur que j’avais fait pour l’amphi du cloître, avec Three.js.</p>
+<figure><div class="zoom"><img loading="lazy" src="/Portfolio-Pablo-Vienne/images/2026-12_ahclam_visualisateur.jpg" alt="Le visualisateur en ligne, avec le plan cliquable et la description de la station"></div><figcaption>Flèches d&#x27;un atelier à l&#x27;autre, plan cliquable, bascule avant et après, clavier ou tactile.</figcaption></figure>
+<ul>
+<li><a href="https://heorty.github.io/visualisateur-ahclam/">Visiter la salle D3</a></li>
+</ul>
+<h2 data-sec id="la-démarche">La démarche</h2>
+<p>La salle n’existe aujourd’hui que vide. Pour discuter d’un aménagement, un plan ne suffit pas : il faut pouvoir s’y tenir. Je procède en quatre temps : le relevé, le modèle 3D, le parcours, puis la visite en ligne.</p>
+<p>J’ai travaillé avec l’aide d’une IA, notamment pour écrire les scripts Python qui pilotent Blender.</p>
+<h2 data-sec id="scanner-la-salle">Scanner la salle</h2>
+<p>J’ai fait un scan photo de la salle avec l’application Scaniverse, en deux passes : le plafond et la charpente, puis le niveau du sol avec les fenêtres, les radiateurs et le tableau.</p>
+<figure><div class="zoom"><img loading="lazy" src="/Portfolio-Pablo-Vienne/images/2026-12_ahclam_scan.jpg" alt="Les deux scans bruts : la charpente à gauche, le sol et le bas des murs à droite"></div><figcaption>Les deux scans bruts, incomplets : ils servent de gabarit, pas de modèle fini.</figcaption></figure>
+<p>Les scans dérivent : ils donnent 21,2 à 21,6 m de long, contre 20,28 m mesurés directement. J’ai gardé la mesure directe et utilisé les scans pour placer les éléments : poteaux, cheminée, tableau, portes et travées.</p>
+<h3 id="photos-et-plans">Photos et plans</h3>
+<p>Le scan seul ne suffit pas. Les photos de la salle donnent les matériaux, la forme des fenêtres, la charpente et les équipements. Les plans donnent les dimensions et la place de la salle dans le bâtiment.</p>
+<figure><div class="zoom"><img loading="lazy" src="/Portfolio-Pablo-Vienne/images/2026-12_ahclam_photos.jpg" alt="Trois photos de la salle : les fenêtres derrière les poteaux, le plafond abîmé et la charpente, une fenêtre avec ses radiateurs"></div><figcaption>La salle aujourd&#x27;hui : poteaux, fenêtres, charpente et radiateurs.</figcaption></figure>
+<figure><div class="zoom"><img loading="lazy" src="/Portfolio-Pablo-Vienne/images/2026-12_ahclam_mesures.jpg" alt="Deux mesures prises au téléphone dans la salle : 20,28 m en longueur et 13,15 m en largeur"></div><figcaption>Les mesures prises au téléphone : 20,28 m sur 13,15 m.</figcaption></figure>
+<figure><div class="zoom"><img loading="lazy" src="/Portfolio-Pablo-Vienne/images/2026-12_ahclam_superposition.jpg" alt="Superposition des plans de l’abbaye sur la vue aérienne, avec la salle repérée dans l’aile du cloître"></div><figcaption>Plans superposés à la vue aérienne (imagerie Google, Airbus) : la place de la salle dans l&#x27;abbaye.</figcaption></figure>
+<h2 data-sec id="modéliser-en-3d">Modéliser en 3D</h2>
+<p>La salle est construite dans Blender par un script Python paramétrique : une dimension corrigée, et toute la scène se reconstruit. Elle reprend les neuf fenêtres en arc, la charpente et ses assemblages, les poteaux, les radiateurs et les portes.</p>
+<figure><div class="zoom"><img loading="lazy" src="/Portfolio-Pablo-Vienne/images/2026-12_ahclam_salle-existante.jpg" alt="La salle vide modélisée, avec la lumière des neuf fenêtres sur le parquet"></div><figcaption>L&#x27;état actuel : la salle vide.</figcaption></figure>
+<p>Les éléments du futur aménagement sont modélisés à part, à la même échelle, puis placés dans la salle. On peut les déplacer et comparer sans reconstruire le reste.</p>
+<h2 data-sec id="le-parcours">Le parcours</h2>
+<p>Le parcours est d’abord posé sur le plan, à l’échelle, pour vérifier l’ordre de visite et la place laissée à la circulation, avant d’être vu à hauteur d’œil.</p>
+<figure><div class="zoom"><img loading="lazy" src="/Portfolio-Pablo-Vienne/images/2026-12_ahclam_plan-parcours.jpg" alt="Plan de la salle avec les stations numérotées dans l’ordre de la visite"></div><figcaption>Les stations numérotées dans l&#x27;ordre de la visite.</figcaption></figure>
+<h2 data-sec id="les-sources">Les sources</h2>
+<div class="tableau"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Ce qu’elle apporte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-titre="
+
+Source">Scan photo (Scaniverse) et mesures au téléphone</td>
+<td data-titre="Ce qu’elle apporte">Dimensions et position des éléments de la salle</td>
+</tr>
+<tr>
+<td data-titre="
+
+Source">Photos sur place et vue drone</td>
+<td data-titre="Ce qu’elle apporte">Formes, matériaux, proportions</td>
+</tr>
+<tr>
+<td data-titre="
+
+Source">Plan ENSAM de 2011 coté, plans superposés</td>
+<td data-titre="Ce qu’elle apporte">Intérieur et dimensions du bâtiment</td>
+</tr>
+<tr>
+<td data-titre="
+
+Source">LiDAR, orthophoto et base des bâtiments de l’IGN</td>
+<td data-titre="Ce qu’elle apporte">Position, hauteurs et forme des toits</td>
+</tr>
+<tr>
+<td data-titre="
+
+Source">Cadastre</td>
+<td data-titre="Ce qu’elle apporte">Contours et rythme des contreforts</td>
+</tr>
+<tr>
+<td data-titre="
+
+Source">Plans anciens, photos et carte postale d’archive</td>
+<td data-titre="Ce qu’elle apporte">Organisation des lieux, voûtes et escaliers</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quand deux sources se contredisent, le relevé aérien LiDAR passe en premier, puis le plan coté, le cadastre, les photos et enfin les plans anciens.</p>
+<h2 data-sec id="le-modèle-complet">Le modèle complet</h2>
+<p>Au-delà de la salle, je modélise toute l’abbaye et ses abords, pour situer le musée : cloître, ailes, clocher, place et maisons voisines.</p>
+<figure><div class="zoom"><img loading="lazy" src="/Portfolio-Pablo-Vienne/images/2026-12_ahclam_abbaye.jpg" alt="Vue aérienne du modèle de l’abbaye et de son quartier"></div><figcaption>La maquette numérique de l&#x27;abbaye et de ses abords.</figcaption></figure>
+<p>Le recalage sur le LiDAR de l’IGN a fait passer l’écart moyen des toits de la ville de 1,58 m à 0,17 m. La façade du pape Gélase est la plus détaillée.</p>
+<figure><div class="zoom"><img loading="lazy" src="/Portfolio-Pablo-Vienne/images/2026-12_ahclam_facade.jpg" alt="Rendu de la façade du pape Gélase vue depuis la place"></div><figcaption>La façade du pape Gélase, derrière laquelle se trouve la salle.</figcaption></figure>
+<h2 data-sec id="la-suite">La suite</h2>
+<ul>
+<li>Modéliser l’escalier qui mène à la salle et y prolonger la visite.</li>
+<li>Tester la visite sur de vrais téléphones, puis en réalité virtuelle.</li>
+</ul>
+</article></main></div><footer class="pied" id="contact"><div><a class="lk contact" href="mailto:pablo.vienne@gmail.com" aria-label="pablo.vienne@gmail.com"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 3h13v10h-13z M2 3.5L8 8.5l6-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="lbl">pablo.vienne@gmail.com</span></a><a class="lk contact" href="https://www.linkedin.com/in/pablo-vienne-904832290" aria-label="LinkedIn"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M2 1h12a1 1 0 011 1v12a1 1 0 01-1 1H2a1 1 0 01-1-1V2a1 1 0 011-1zM3.5 6.2v6.3h2V6.2zM4.5 3.3a1.15 1.15 0 100 2.3 1.15 1.15 0 000-2.3zM6.9 6.2v6.3h2V9.2c0-.9.4-1.4 1.1-1.4s1 .5 1 1.4v3.3h2V8.7c0-1.8-1-2.7-2.3-2.7-.9 0-1.5.5-1.8 1v-.8z"/></svg><span class="lbl">LinkedIn</span></a><a class="lk contact" href="https://github.com/Heorty" aria-label="GitHub"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="lbl">GitHub</span></a><span class="pousse"><a class="cv grand" href="/Portfolio-Pablo-Vienne/cv.html"><span class="roll"><b data-t="Voir mon CV">Voir mon CV</b></span></a></span></div></footer></div><script src="/Portfolio-Pablo-Vienne/scripts/site.js"></script></body></html>
