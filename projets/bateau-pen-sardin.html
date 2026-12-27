@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Maquette Pen Sardin découpée au laser · Pablo Vienne</title><meta name="description" content="Un canot breton en kit de 45 pièces, généré par Python pour s'assembler sans colle sur deux plaques laser."><meta name="color-scheme" content="light dark"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&display=swap"><link rel="stylesheet" href="/Portfolio-Pablo-Vienne/_astro/Base.CVKaNESh.css"></head><body><div class="page"><div class="deux"><header class="colonne"><p class="nom"><a href="/Portfolio-Pablo-Vienne/index.html">Pablo Vienne</a></p><a class="lk retour" href="/Portfolio-Pablo-Vienne/index.html">Tous les projets</a><nav class="repere sommaire" aria-label="Sections de la page"><button type="button" data-section="0" aria-current="true"><span aria-hidden="true"></span>Contexte et contraintes</button><button type="button" data-section="1" aria-current="false"><span aria-hidden="true"></span>Architecture coque et choix techniques</button><button type="button" data-section="2" aria-current="false"><span aria-hidden="true"></span>Chaîne Python 2D/3D et vérification automatique</button><button type="button" data-section="3" aria-current="false"><span aria-hidden="true"></span>Documentation et préparation fabrication</button><button type="button" data-section="4" aria-current="false"><span aria-hidden="true"></span>Limites et prochaines étapes</button></nav></header><main><article class="fiche"><h1>Maquette Pen Sardin découpée au laser</h1><p>Conception paramétrique d&#39;une maquette jouet du canot breton Pen Sardin (200 mm) en contreplaqué 2,5 mm : chaîne Python 2D/3D unique, imbrication sur deux plaques Trotec 300×200 mm et notice illustrée générée automatiquement.</p><dl class="mesures"><div><dt>Longueur</dt><dd>200 mm (hors moteur)</dd></div><div><dt>Pièces</dt><dd>45 pièces + 3 chevilles de secours</dd></div><div><dt>Matière</dt><dd>CP 2,5 mm (kerf 0,20 mm)</dd></div><div><dt>Plaques laser</dt><dd>2 plaques 300×200 mm</dd></div><div><dt>Symétrie</dt><dd>&lt; 0,05 mm (vérifiée auto)</dd></div></dl><figure><div class="zoom"><img loading="lazy" src="/Portfolio-Pablo-Vienne/images/2026-12_bateau-pen-sardin_vue-ensemble.jpg" alt="Rendu 3D de la maquette complète du canot Pen Sardin posée sur son stand avec moteur hors-bord, casier à crabes et avirons"></div><figcaption>Assemblage complet en 8 sous-ensembles : coque à double bouchain en deux segments, moteur amovible, casier emboîté, paire d&#x27;avirons et socle à mi-bois.</figcaption></figure>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Maquette Pen Sardin découpée au laser · Pablo Vienne</title><meta name="description" content="Un canot breton en kit de 45 pièces, généré par Python pour s'assembler sans colle sur deux plaques laser."><meta name="color-scheme" content="light dark"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&display=swap"><link rel="stylesheet" href="/Portfolio-Pablo-Vienne/_astro/Base.lRLc65zJ.css"></head><body><div class="page"><div class="deux"><header class="colonne"><p class="nom"><a href="/Portfolio-Pablo-Vienne/index.html">Pablo Vienne</a></p><a class="lk retour" href="/Portfolio-Pablo-Vienne/index.html">Tous les projets</a><nav class="repere sommaire" aria-label="Sections de la page"><button type="button" data-section="0" aria-current="true"><span aria-hidden="true"></span>Contexte et contraintes</button><button type="button" data-section="1" aria-current="false"><span aria-hidden="true"></span>Architecture coque et choix techniques</button><button type="button" data-section="2" aria-current="false"><span aria-hidden="true"></span>Chaîne Python 2D/3D et vérification automatique</button><button type="button" data-section="3" aria-current="false"><span aria-hidden="true"></span>Documentation et préparation fabrication</button><button type="button" data-section="4" aria-current="false"><span aria-hidden="true"></span>Limites et prochaines étapes</button></nav></header><main><article class="fiche"><h1>Maquette Pen Sardin découpée au laser</h1><p>Conception paramétrique d&#39;une maquette jouet du canot breton Pen Sardin (200 mm) en contreplaqué 2,5 mm : chaîne Python 2D/3D unique, imbrication sur deux plaques Trotec 300×200 mm et notice illustrée générée automatiquement.</p><figure><div class="zoom"><img loading="lazy" src="/Portfolio-Pablo-Vienne/images/2026-12_bateau-pen-sardin_vue-ensemble-detoure.webp" alt="Rendu 3D de la maquette complète du canot Pen Sardin posée sur son stand avec moteur hors-bord, casier à crabes et avirons"></div><figcaption>Assemblage complet en 8 sous-ensembles : coque à double bouchain en deux segments, moteur amovible, casier emboîté, paire d&#x27;avirons et socle à mi-bois.</figcaption></figure><dl class="mesures"><div><dt>Longueur</dt><dd>200 mm (hors moteur)</dd></div><div><dt>Pièces</dt><dd>45 pièces + 3 chevilles de secours</dd></div><div><dt>Matière</dt><dd>CP 2,5 mm (kerf 0,20 mm)</dd></div><div><dt>Plaques laser</dt><dd>2 plaques 300×200 mm</dd></div><div><dt>Symétrie</dt><dd>&lt; 0,05 mm (vérifiée auto)</dd></div></dl>
 <h2 data-sec id="contexte-et-contraintes">Contexte et contraintes</h2>
 <p>L’objectif est de concevoir une maquette en kit d’un canot breton ouvert de type « Pen Sardin » (inspiration Balouin, coque réelle de 3,85 m réduite à 200 mm hors moteur), utilisable comme jouet robuste pour enfant plutôt que comme modèle fragile d’étagère.</p>
 <ul>
@@ -19,28 +19,36 @@
 </thead>
 <tbody>
 <tr>
-<td>Bordé de proue</td>
-<td>Panneaux courbés forcés à la main</td>
-<td>Facettes 100 % planes (<code>C2</code> → étrave)</td>
-<td><code>0°</code> de flexion (erreur <code>&lt; 10⁻¹⁴ mm</code>), montage reproductible sans casse</td>
+<td data-titre="
+
+Sous-ensemble">Bordé de proue</td>
+<td data-titre="Solution écartée">Panneaux courbés forcés à la main</td>
+<td data-titre="Solution retenue">Facettes 100 % planes (<code>C2</code> → étrave)</td>
+<td data-titre="Pourquoi"><code>0°</code> de flexion (erreur <code>&lt; 10⁻¹⁴ mm</code>), montage reproductible sans casse</td>
 </tr>
 <tr>
-<td>Bordé arrière</td>
-<td>Bordage latté collé</td>
-<td>Courbure douce (<code>TA</code> → <code>C2</code>, <code>R_min ≥ 301 mm</code>)</td>
-<td>Pliable à sec en CP <code>2,5 mm</code> sans étuvage</td>
+<td data-titre="
+
+Sous-ensemble">Bordé arrière</td>
+<td data-titre="Solution écartée">Bordage latté collé</td>
+<td data-titre="Solution retenue">Courbure douce (<code>TA</code> → <code>C2</code>, <code>R_min ≥ 301 mm</code>)</td>
+<td data-titre="Pourquoi">Pliable à sec en CP <code>2,5 mm</code> sans étuvage</td>
 </tr>
 <tr>
-<td>Liaisons coque</td>
-<td>Collage bord à bord</td>
-<td><em>Box joints</em> longitudinaux et d’étrave alternés + chevilles</td>
-<td>Maintien mécanique bâbord/tribord sans colle</td>
+<td data-titre="
+
+Sous-ensemble">Liaisons coque</td>
+<td data-titre="Solution écartée">Collage bord à bord</td>
+<td data-titre="Solution retenue"><em>Box joints</em> longitudinaux et d’étrave alternés + chevilles</td>
+<td data-titre="Pourquoi">Maintien mécanique bâbord/tribord sans colle</td>
 </tr>
 <tr>
-<td>Micro-attaches SVG</td>
-<td>Trait bleu <code>#0000FF</code> de prédécoupe</td>
-<td>Interruptions vides <code>0,95–1,25 mm</code> (<code>#FF0000</code>/<code>#000000</code> seuls)</td>
-<td>Simplifie la préparation Trotec et évite la coupe traversante des ponts</td>
+<td data-titre="
+
+Sous-ensemble">Micro-attaches SVG</td>
+<td data-titre="Solution écartée">Trait bleu <code>#0000FF</code> de prédécoupe</td>
+<td data-titre="Solution retenue">Interruptions vides <code>0,95–1,25 mm</code> (<code>#FF0000</code>/<code>#000000</code> seuls)</td>
+<td data-titre="Pourquoi">Simplifie la préparation Trotec et évite la coupe traversante des ponts</td>
 </tr>
 </tbody>
 </table></div>
