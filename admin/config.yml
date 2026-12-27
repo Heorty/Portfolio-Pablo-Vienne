@@ -51,9 +51,12 @@ collections:
       - name: cv
         label: CV
         file: src/data/cv.json
+        # « Afficher sur le CV » éteint : l'élément reste ici mais disparaît de la page CV et du PDF.
+        # Pour une candidature sans toucher au CV public : /admin/cv-sur-mesure.html
         fields:
           - name: pdf
-            label: CV en PDF (version sans adresse ni téléphone)
+            label: PDF déposé à la main (laisser vide pour le PDF automatique)
+            hint: 'CV pour une candidature, sans toucher au CV public : [ouvrir « CV sur mesure »](https://heorty.github.io/Portfolio-Pablo-Vienne/admin/cv-sur-mesure.html)'
             widget: file
             required: false
             accept: application/pdf
@@ -61,25 +64,79 @@ collections:
           - { name: photo, label: Portrait, widget: image }
           - { name: ville, label: Ville, widget: string }
           - { name: accroche, label: Accroche, widget: text }
-          - { name: competences, label: Compétences, widget: list }
-          - { name: langues, label: Langues, widget: list }
-          - { name: interets, label: Centres d'intérêt, widget: list }
+          - { name: accrochePdf, label: Accroche plus longue pour le PDF, widget: text, required: false }
           - name: experiences
             label: Expériences
             widget: list
+            collapsed: true
+            summary: "{{fields.titre}} {{fields.afficher | ternary('', '(masqué)')}}"
             fields:
+              - { name: afficher, label: Afficher sur le CV, widget: boolean, default: true, required: false }
               - { name: titre, label: Titre, widget: string }
               - { name: quand, label: Entreprise et période, widget: string }
               - { name: texte, label: Description, widget: text }
+              - { name: quandPdf, label: Entreprise et période dans le PDF, widget: string, required: false }
+              - { name: textePdf, label: Texte plus long pour le PDF, widget: text, required: false }
           - name: formations
             label: Formations
             widget: list
+            collapsed: true
+            summary: "{{fields.nom}} {{fields.afficher | ternary('', '(masqué)')}}"
             fields:
+              - { name: afficher, label: Afficher sur le CV, widget: boolean, default: true, required: false }
               - { name: nom, label: Nom, widget: string }
               - { name: detail, label: Lieu et période, widget: string }
+              - { name: nomPdf, label: Nom complet dans le PDF, widget: string, required: false }
+              - { name: detailPdf, label: Lieu et période dans le PDF, widget: string, required: false }
+              - { name: textePdf, label: Texte plus long pour le PDF, widget: text, required: false }
           - name: projets
             label: Projets cités
             widget: list
+            collapsed: true
+            summary: "{{fields.titre}} {{fields.afficher | ternary('', '(masqué)')}}"
             fields:
+              - { name: afficher, label: Afficher sur le CV, widget: boolean, default: true, required: false }
               - { name: titre, label: Titre, widget: string }
               - { name: texte, label: Description, widget: text }
+              - { name: textePdf, label: Texte plus long pour le PDF, widget: text, required: false }
+              - { name: etoile, label: Projet mis en avant (étoile dans le PDF), widget: boolean, default: false, required: false }
+          - name: competences
+            label: Compétences
+            widget: list
+            collapsed: true
+            summary: "{{fields.texte}} {{fields.afficher | ternary('', '(masqué)')}}"
+            fields:
+              - { name: afficher, label: Afficher sur le CV, widget: boolean, default: true, required: false }
+              - { name: texte, label: Texte, widget: string }
+              - { name: textePdf, label: Texte plus long pour le PDF, widget: text, required: false }
+              - { name: icone, label: Icône dans le PDF, widget: select, default: point, required: false, options: [point, outils, ordinateur, code, police, avion, arbre, sport, musique, web, linkedin, github, facebook] }
+              - { name: pdfSeulement, label: Dans le PDF seulement, widget: boolean, default: false, required: false }
+          - name: langues
+            label: Langues
+            widget: list
+            collapsed: true
+            summary: "{{fields.texte}} {{fields.afficher | ternary('', '(masqué)')}}"
+            fields:
+              - { name: afficher, label: Afficher sur le CV, widget: boolean, default: true, required: false }
+              - { name: texte, label: Texte, widget: string }
+              - { name: textePdf, label: Texte dans le PDF, widget: string, required: false }
+          - name: interets
+            label: Centres d'intérêt
+            widget: list
+            collapsed: true
+            summary: "{{fields.texte}} {{fields.afficher | ternary('', '(masqué)')}}"
+            fields:
+              - { name: afficher, label: Afficher sur le CV, widget: boolean, default: true, required: false }
+              - { name: texte, label: Texte, widget: string }
+              - { name: textePdf, label: Texte plus long pour le PDF, widget: text, required: false }
+              - { name: icone, label: Icône dans le PDF, widget: select, default: point, required: false, options: [point, outils, ordinateur, code, police, avion, arbre, sport, musique, web, linkedin, github, facebook] }
+          - name: reseaux
+            label: Réseaux (PDF)
+            widget: list
+            collapsed: true
+            summary: "{{fields.texte}} {{fields.afficher | ternary('', '(masqué)')}}"
+            fields:
+              - { name: afficher, label: Afficher sur le CV, widget: boolean, default: true, required: false }
+              - { name: texte, label: Texte, widget: string }
+              - { name: lien, label: Adresse (https), widget: string }
+              - { name: icone, label: Icône dans le PDF, widget: select, default: point, required: false, options: [point, outils, ordinateur, code, police, avion, arbre, sport, musique, web, linkedin, github, facebook] }
